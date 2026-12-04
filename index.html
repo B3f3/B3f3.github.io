@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bercan Turkmen · Security and ML research</title>
+  <meta name="description" content="MSc Cybersecurity at Southampton. First-author NeurIPS 2026 paper on LLM-based malware classification from decompiled code, plus systems programming projects.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">Bercan Turkmen</a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <!-- TODO: add the public CV (no phone number or home address) as cv.pdf in the repo root -->
+      <a href="cv.pdf" class="nav-cv" download>CV ↓</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!--
+    Full-screen intro. To add a background photo later, save it as
+    assets/hero.jpg and add class="intro has-photo" to this section.
+  -->
+  <section class="intro">
+    <div class="intro-inner wrap">
+      <h1 class="intro-name">Bercan Turkmen</h1>
+      <p class="intro-role">
+        I am a
+        <!-- Roles come from the list in assets/main.js (ROLES) -->
+        <span class="role-wrap"><span id="role" class="role">Student</span><span class="caret" aria-hidden="true"></span></span>
+      </p>
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll down">↓</a>
+  </section>
+
+  <!-- Hero -->
+  <section id="about" class="hero wrap">
+    <h1>I study how machine learning can read malware.</h1>
+    <p class="lede">MSc Cybersecurity at Southampton. Systems programming, reverse engineering and ML.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2606.20436" rel="noopener">Read the paper</a>
+      <a class="btn" href="https://github.com/B3f3" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:befeturkmen@gmail.com">Email</a>
+      <!-- TODO: LinkedIn. Uncomment and add your profile URL.
+      <a class="btn" href="https://www.linkedin.com/in/YOUR-SLUG" rel="noopener">LinkedIn</a>
+      -->
+    </div>
+  </section>
+
+  <!-- Featured research -->
+  <section id="research" class="section wrap">
+    <p class="eyebrow">01 / Research</p>
+    <article class="paper card">
+      <div class="badges">
+        <span class="badge badge-accent">NeurIPS 2026 · New in ML</span>
+        <span class="badge">First author</span>
+        <span class="badge">arXiv 2606.20436</span>
+      </div>
+      <h2 class="paper-title">Multi-View Decompilation for LLM-Based Malware Classification</h2>
+      <p class="muted">Bercan Turkmen and Vyas Raina (SPARK) · Presenting in Paris, Dec 2026</p>
+
+      <p class="paper-summary">
+        Decompilers are lossy, and different ones keep different parts of the same binary.
+        Giving an LLM both Ghidra's and RetDec's pseudo-C at once improves malicious-class F1 for
+        four of the five models tested, mostly by catching more of the malware. It needs no training,
+        and only one model call per sample.
+      </p>
+
+      <figure class="pipeline" aria-label="Pipeline: a binary is decompiled by Ghidra and RetDec, both views go to an LLM, which outputs malicious or benign.">
+        <div class="pipe-node">Binary</div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-stack">
+          <div class="pipe-node pipe-alt">Ghidra</div>
+          <div class="pipe-node pipe-alt">RetDec</div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-node">LLM</div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-node pipe-out">malicious / benign</div>
+      </figure>
+
+      <div class="result">
+        <div class="stat">
+          <div class="stat-num">+13.9</div>
+          <div class="stat-label">malicious-class F1 for Gemini 2.5 Flash-Lite over its best single view</div>
+          <div class="stat-num stat-num-sm">4 of 5</div>
+          <div class="stat-label">models do best with both views</div>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-head">
+            <span class="chart-title">Malicious-class F1 (%) by model</span>
+            <span class="legend">
+              <span class="key key-ghidra"></span>Ghidra
+              <span class="key key-retdec"></span>RetDec
+              <span class="key key-combined"></span>Both views
+            </span>
+          </div>
+          <!-- Filled in by assets/main.js from the DATA array there -->
+          <div id="chart" class="chart" role="img" aria-label="Bar chart of malicious-class F1 for five LLMs with Ghidra only, RetDec only, and both views."></div>
+          <p class="chart-note" id="chart-note"></p>
+        </div>
+      </div>
+
+      <p class="muted small">
+        Evaluated on a new benchmark of 100 compiled C programs (50 malware samples from 11 real families, 50 benign utilities),
+        released with the full pipeline as
+        <a href="https://github.com/B3f3/Compiled-C-Malware-and-Benign-Benchmark" rel="noopener">Compiled-C-Malware-and-Benign-Benchmark</a>.
+      </p>
+
+      <div class="links">
+        <a class="btn btn-sm" href="https://arxiv.org/abs/2606.20436" rel="noopener">arXiv</a>
+        <a class="btn btn-sm" href="https://arxiv.org/pdf/2606.20436" rel="noopener">PDF</a>
+        <a class="btn btn-sm" href="https://github.com/B3f3/Compiled-C-Malware-and-Benign-Benchmark" rel="noopener">Benchmark and code</a>
+        <!-- TODO: poster link once it exists
+        <a class="btn btn-sm" href="#" rel="noopener">Poster</a>
+        -->
+        <button class="btn btn-sm" type="button" id="bibtex-toggle" aria-expanded="false" aria-controls="bibtex">BibTeX</button>
+      </div>
+      <div id="bibtex" class="bibtex" hidden>
+        <pre><code id="bibtex-code">@misc{turkmen2026multiviewdecompilationllmbasedmalware,
+  title         = {Multi-View Decompilation for LLM-Based Malware Classification},
+  author        = {Bercan Turkmen and Vyas Raina},
+  year          = {2026},
+  eprint        = {2606.20436},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2606.20436}
+}</code></pre>
+        <button class="btn btn-sm" type="button" id="bibtex-copy">Copy</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section wrap">
+    <p class="eyebrow">02 / Projects</p>
+    <h2 class="section-title">Things I've built</h2>
+
+    <!-- Featured project with demo frame -->
+    <article class="card project-feature">
+      <div class="project-head">
+        <div>
+          <h3>CHIP-8 emulator</h3>
+          <p class="muted">A CHIP-8 emulator in C++ that runs in the terminal, with a live register and timer debug overlay. All 36 opcodes, a 500 Hz CPU and 60 Hz timers.</p>
+        </div>
+        <div class="tags"><span class="tag">C++</span><span class="tag">Emulation</span></div>
+      </div>
+
+      <!-- Debugger-style demo window. Static preview for now; later swap in the WebAssembly build. -->
+      <div class="debugger" aria-label="Preview of the emulator running, with disassembly and registers">
+        <div class="dbg-bar">
+          <span>pong.ch8</span>
+          <span class="dbg-status">browser demo coming soon</span>
+        </div>
+        <div class="dbg-body">
+          <div class="dbg-screen">
+            <svg viewBox="0 0 64 32" aria-hidden="true">
+              <rect width="64" height="32" class="scr-bg"/>
+              <rect x="31.5" y="0" width="1" height="32" class="scr-px scr-dim"/>
+              <rect x="2" y="12" width="1" height="6" class="scr-px"/>
+              <rect x="61" y="8" width="1" height="6" class="scr-px"/>
+              <rect x="40" y="15" width="1" height="1" class="scr-px"/>
+            </svg>
+          </div>
+          <ol class="dbg-asm">
+            <li><span>0x200</span> LD V0, 0x02</li>
+            <li><span>0x202</span> LD I, 0x2EA</li>
+            <li class="pc"><span>0x204</span> DRW V0, V1, 6</li>
+            <li><span>0x206</span> ADD V1, 0x01</li>
+            <li><span>0x208</span> SE V1, 0x1A</li>
+            <li><span>0x20A</span> JP 0x204</li>
+          </ol>
+          <dl class="dbg-regs">
+            <div><dt>V0</dt><dd>02</dd></div>
+            <div><dt>V1</dt><dd>0C</dd></div>
+            <div><dt>I</dt><dd>2EA</dd></div>
+            <div><dt>PC</dt><dd>204</dd></div>
+            <div><dt>DT</dt><dd>3C</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <a class="text-link" href="https://github.com/B3f3/CHIP-8-Cpp-Console-Port" rel="noopener">Source on GitHub ↗</a>
+    </article>
+
+    <article class="card project-feature">
+      <div class="project-head">
+        <div>
+          <h3>Pancake language</h3>
+          <p class="muted">An interpreted language with a tokeniser, a precedence-climbing parser and a type checker. First written in Python, then rewritten in C++: 4x faster, with lower memory use.</p>
+        </div>
+        <div class="tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">Interpreters</span></div>
+      </div>
+
+      <!-- Editor + terminal preview. The output is what the interpreter prints for this program. -->
+      <div class="debugger" aria-label="Preview of a Pancake program and its output">
+        <div class="dbg-bar">
+          <span>stack.pnc</span>
+          <span class="dbg-status">browser demo coming soon</span>
+        </div>
+        <div class="pnc-body">
+<pre class="pnc-code"><code><span class="c">// how many pancakes?</span>
+<span class="k">let</span> <span class="t">int</span> eggs = <span class="n">3</span>;
+<span class="k">let</span> <span class="t">int</span> flour = <span class="n">250</span>;
+<span class="k">let</span> <span class="t">bool</span> hungry = <span class="n">true</span>;
+
+<span class="k">let</span> <span class="t">int</span> servings = eggs * <span class="n">2</span> + <span class="n">1</span>;
+<span class="k">out</span> &gt; <span class="s">"Servings: "</span> &gt; servings;
+
+<span class="k">if</span> (hungry <span class="k">and</span> (servings &gt; <span class="n">4</span>)) {
+    <span class="k">out</span> &gt; <span class="s">"Making a big stack"</span>;
+} <span class="k">elif</span> (hungry) {
+    <span class="k">out</span> &gt; <span class="s">"Making a small stack"</span>;
+}
+
+<span class="k">let</span> <span class="t">int</span> left = flour <span class="k">mod</span> <span class="n">60</span>;
+<span class="k">out</span> &gt; <span class="s">"Leftover flour: "</span> &gt; left &gt; <span class="s">"g"</span>;</code></pre>
+<pre class="pnc-term"><code><span class="prompt">$</span> ./pancake stack.pnc
+Servings: 7
+Making a big stack
+Leftover flour: 10g
+<span class="prompt">$</span> <span class="term-caret"></span></code></pre>
+        </div>
+      </div>
+
+      <a class="text-link" href="https://github.com/B3f3/PancakeLanguage" rel="noopener">Source on GitHub ↗</a>
+    </article>
+
+    <article class="card project-feature">
+      <div class="project-head">
+        <div>
+          <h3>Chesster</h3>
+          <p class="muted">An NNUE chess engine. The evaluation network is trained in PyTorch; the C++ engine runs iterative deepening with a transposition table and quiescence search, and ponders its reply while you think.</p>
+        </div>
+        <div class="tags"><span class="tag">C++</span><span class="tag">PyTorch</span><span class="tag">SFML</span></div>
+      </div>
+
+      <!-- Board + engine panel preview. Engine figures are illustrative until the live demo exists. -->
+      <div class="debugger" aria-label="Preview of the chess engine analysing a position">
+        <div class="dbg-bar">
+          <span>chesster · analysis</span>
+          <span class="dbg-status">browser demo coming soon</span>
+        </div>
+        <div class="chess-body">
+          <div class="chess-board" id="chess-board" role="img" aria-label="Chess position after 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6, white to move"></div>
+          <div class="engine">
+            <dl class="engine-stats">
+              <div><dt>eval</dt><dd class="hi">+0.31</dd></div>
+              <div><dt>depth</dt><dd>14</dd></div>
+              <div><dt>nodes</dt><dd>1.8M</dd></div>
+              <div><dt>best</dt><dd class="hi">Ba4</dd></div>
+            </dl>
+            <div class="engine-pv">
+              <div class="engine-label">principal variation</div>
+              <div>3...a6 <b>4.Ba4</b> Nf6 5.O-O Be7 6.Re1 b5 7.Bb3</div>
+            </div>
+            <div class="engine-pv">
+              <div class="engine-label">pondering</div>
+              <div><span class="dot-live"></span>expecting 4...Nf6, reply ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="text-link" href="https://github.com/B3f3/Chesster" rel="noopener">Source on GitHub ↗</a>
+    </article>
+
+    <div class="grid">
+      <a class="card project" href="https://github.com/B3f3/Particle-Sim" rel="noopener">
+        <h3>Particle-Sim</h3>
+        <p class="muted">A 2D N-body gravity simulation from scratch, using velocity Verlet integration with live raylib rendering.</p>
+        <p class="project-stat">Earth–Moon period to 1.9 ppm</p>
+        <div class="tags"><span class="tag">C++</span><span class="tag">raylib</span><span class="tag">Physics</span></div>
+      </a>
+      <a class="card project" href="https://github.com/B3f3/Hashed-Brownies" rel="noopener">
+        <h3>Hashed-Brownies</h3>
+        <p class="muted">A password cracker in the style of John the Ripper, with MD5 and SHA-256 implemented by hand.</p>
+        <p class="project-stat">Verified against test vectors</p>
+        <div class="tags"><span class="tag">C++</span><span class="tag">Cryptography</span></div>
+      </a>
+      <a class="card project" href="https://github.com/B3f3/Logic-Gate-Sim" rel="noopener">
+        <h3>Logic-Gate-Sim</h3>
+        <p class="muted">A drag-and-drop digital circuit simulator with live evaluation and cycle detection.</p>
+        <p class="project-stat">9 gate types, evaluated in real time</p>
+        <div class="tags"><span class="tag">Rust</span><span class="tag">Simulation</span></div>
+      </a>
+      <a class="card project" href="https://github.com/B3f3/Compiled-C-Malware-and-Benign-Benchmark" rel="noopener">
+        <h3>Malware benchmark</h3>
+        <p class="muted">100 compiled C binaries, decompiled with Ghidra and RetDec, plus the LLM classification pipeline behind the paper.</p>
+        <p class="project-stat">+13.9 F1 · NeurIPS 2026</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Ghidra</span><span class="tag">RetDec</span></div>
+      </a>
+      <div class="card project project-wide">
+        <h3>Multimodal emotion recognition</h3>
+        <p class="muted">BEng dissertation. Audio and video CNNs combined by late fusion, trained on RAVDESS and CREMA-D.</p>
+        <p class="project-stat">83.8% vs 65.2% video only, 41.2% audio only</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">CNNs</span><span class="tag">Dissertation</span></div>
+      </div>
+    </div>
+
+    <p class="more"><a href="https://github.com/B3f3?tab=repositories" rel="noopener">All repositories on GitHub ↗</a></p>
+  </section>
+
+  <!-- Experience and education -->
+  <section id="experience" class="section wrap">
+    <p class="eyebrow">03 / Experience</p>
+    <h2 class="section-title">Experience and education</h2>
+    <ul class="rows">
+      <li><span><strong>Intern</strong> · CLI Secure</span><span class="muted">Sep 2026 –</span></li>
+      <li><span><strong>A-Level Computer Science tutor</strong></span><span class="muted">Sep 2026 –</span></li>
+      <li><span><strong>QA tester (volunteer)</strong> · BrolyzFi</span><span class="muted">Sep 2025 – Jul 2026</span></li>
+    </ul>
+    <ul class="rows">
+      <li><span><strong>MSc Cybersecurity</strong> · University of Southampton</span><span class="muted">2026 – 2027</span></li>
+      <li><span><strong>BEng Computer and Internet Engineering, 2:1</strong> · University of Surrey</span><span class="muted">2023 – 2026</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="muted">© <span id="year">2026</span> Bercan Turkmen</span>
+    <nav aria-label="Contact">
+      <a href="mailto:befeturkmen@gmail.com">befeturkmen@gmail.com</a>
+      <a href="https://github.com/B3f3" rel="noopener">GitHub</a>
+      <a href="https://arxiv.org/abs/2606.20436" rel="noopener">arXiv</a>
+      <!-- TODO: LinkedIn
+      <a href="https://www.linkedin.com/in/YOUR-SLUG" rel="noopener">LinkedIn</a>
+      -->
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
